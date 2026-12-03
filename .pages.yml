@@ -1,0 +1,221 @@
+# Pages CMS (app.pagescms.org): what the owner can edit.
+media:
+  input: media
+  output: /media
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+content:
+- name: menu
+  label: Menu
+  type: file
+  path: content/menu.json
+  format: json
+  fields:
+  - name: dishes
+    label: Dishes
+    description: Drag to change the order. Change everything you need, then press Save once.
+    type: object
+    list: true
+    fields:
+    - name: name_en
+      label: Name (English)
+      type: string
+      required: true
+      options:
+        maxlength: 22
+    - name: name_is
+      label: Name (Icelandic)
+      type: string
+      required: true
+      options:
+        maxlength: 24
+    - name: description_en
+      label: Description (English)
+      type: text
+      required: true
+      options:
+        maxlength: 90
+    - name: description_is
+      label: Description (Icelandic)
+      type: text
+      required: true
+      options:
+        maxlength: 90
+    - name: price
+      label: Price (ISK)
+      description: Just the number, for example 2890
+      type: number
+      required: true
+      options:
+        min: 0
+    - name: category
+      label: Category
+      description: Which button on the phone menu scrolls to this dish
+      type: select
+      required: true
+      default: seafood
+      options:
+        values:
+        - value: seafood
+          label: Seafood
+        - value: vegetarian
+          label: Vegetarian
+        - value: specials
+          label: Specials
+    - name: photo
+      label: Photo
+      description: A landscape photo of the dish works best
+      type: image
+      required: true
+      options:
+        path: media/dishes
+  - name: drinks
+    label: Drinks
+    type: object
+    fields:
+    - name: items
+      label: Drinks (top of the card)
+      type: object
+      list: true
+      fields:
+      - name: name_en
+        label: Name (English)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: name_is
+        label: Name (Icelandic)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: price
+        label: Price (ISK)
+        type: number
+        required: true
+        options:
+          min: 0
+    - name: beer
+      label: Beer
+      description: Two names in one row are written with a slash, for example "Gull / Boli"
+      type: object
+      list: true
+      fields:
+      - name: name_en
+        label: Name (English)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: name_is
+        label: Name (Icelandic)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: price
+        label: Price (ISK)
+        type: number
+        required: true
+        options:
+          min: 0
+    - name: wine
+      label: Wine
+      type: object
+      fields:
+      - name: name_en
+        label: Name (English)
+        type: string
+        required: true
+      - name: name_is
+        label: Name (Icelandic)
+        type: string
+        required: true
+      - name: price_glass
+        label: Price per glass (ISK)
+        type: number
+        required: true
+        options:
+          min: 0
+      - name: price_bottle
+        label: Price per bottle (ISK)
+        type: number
+        required: true
+        options:
+          min: 0
+    - name: more_items
+      label: Drinks (bottom of the card)
+      type: object
+      list: true
+      fields:
+      - name: name_en
+        label: Name (English)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: name_is
+        label: Name (Icelandic)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: price
+        label: Price (ISK)
+        type: number
+        required: true
+        options:
+          min: 0
+  - name: extras
+    label: Extras
+    type: object
+    fields:
+    - name: sauces
+      label: Sauces
+      type: object
+      list: true
+      fields:
+      - name: name_en
+        label: Name (English)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: name_is
+        label: Name (Icelandic)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: price
+        label: Price (ISK)
+        type: number
+        required: true
+        options:
+          min: 0
+    - name: bread
+      label: Bread
+      type: object
+      fields:
+      - name: name_en
+        label: Name (English)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: name_is
+        label: Name (Icelandic)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: price
+        label: Price (ISK)
+        type: number
+        required: true
+        options:
+          min: 0

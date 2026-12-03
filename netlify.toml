@@ -1,0 +1,4 @@
+# Netlify: build the site from template/ + content/menu.json.
+[build]
+  command = "pip install -r requirements.txt && python3 cms/render.py"
+  publish = "dist"

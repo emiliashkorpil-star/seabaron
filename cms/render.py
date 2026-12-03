@@ -1,0 +1,460 @@
+#!/usr/bin/env python3
+"""Build the live site: template/ + content/menu.json -> dist/.
+
+template/ is the finished site exactly as designed (built from Figma).
+content/menu.json is what the owner edits in Pages CMS: dishes, Drinks and
+Extras, with English and Icelandic text and prices.
+
+This script copies template/ to dist/ and rebuilds only the menu cards of
+both layouts (desktop carousel and mobile list) from menu.json. Cards keep
+the exact markup of the design; a new dish is a copy of an existing card
+with its own photo. Icelandic text goes into locales/is.js.
+
+    python3 cms/render.py            # build dist/
+    python3 cms/render.py --extract  # write menu.json from the template
+"""
+import copy
+import hashlib
+import json
+import os
+import re
+import shutil
+import sys
+import unicodedata
+from urllib.parse import unquote
+
+from bs4 import BeautifulSoup, NavigableString
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TEMPLATE = os.path.join(ROOT, 'template')
+DIST = os.path.join(ROOT, 'dist')
+CONTENT = os.path.join(ROOT, 'content', 'menu.json')
+MEDIA = os.path.join(ROOT, 'media')
+LAYOUTS = ('layout-desktop', 'layout-mobile')
+CATEGORIES = ('seafood', 'vegetarian', 'specials')
+# Category of each dish of the original design, in its order.
+DESIGN_CATEGORIES = ['seafood'] * 6 + ['vegetarian'] * 2 + ['specials'] * 2
+GENERIC_CARD = 4          # a new dish starts as a copy of this card (Tusk skewer)
+PHOTO_WIDTHS = (240, 320, 480, 640, 960, 1280)
+PER_PAGE = 3              # desktop carousel: cards per page
+
+
+# ----------------------------------------------------------------------------
+# Small helpers
+
+def kids(el):
+    return [c for c in el.children if getattr(c, 'name', None)]
+
+
+def text(el):
+    return re.sub(r'\s+', ' ', el.get_text()).strip()
+
+
+def slug(name):
+    s = unicodedata.normalize('NFKD', name).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-') or 'dish'
+
+
+def fmt_price(value):
+    """2790 -> '2,790 ISK' pieces: ('2', '790 ISK') or (None, '550 ISK')."""
+    n = int(round(float(value)))
+    if n >= 1000:
+        return f'{n // 1000}', f'{n % 1000:03d} ISK'
+    return None, f'{n} ISK'
+
+
+def parse_price(s):
+    return int(re.sub(r'[^\d]', '', s))
+
+
+def set_price(p, value, soup):
+    thousands, rest = fmt_price(value)
+    p.clear()
+    if thousands is None:
+        p.append(rest)
+        return
+    comma = soup.new_tag('span', attrs={'class': 'price-comma'})
+    comma.string = ','
+    p.append(thousands)
+    p.append(comma)
+    p.append(rest)
+
+
+def set_text(p, value):
+    """Replace a paragraph's text. A name drawn in several <span>s becomes one
+    paragraph with the spans' class, so it keeps its line height."""
+    spans = p.find_all('span', recursive=False)
+    if spans and not p.get('class') and spans[0].get('class'):
+        p['class'] = spans[0]['class']
+    p.clear()
+    p.append(value)
+
+
+# ----------------------------------------------------------------------------
+# Locating the menu in the page
+
+def menu_bounds(page, layout):
+    start = page.index(f'<template id="{layout}">')
+    a = page.rindex('<section', 0, page.index('id="menu"', start))
+    b = page.index('</section>', a) + len('</section>')
+    return a, b
+
+
+class Menu:
+    """One layout's menu section, split into dish cards, Drinks and Extras."""
+
+    def __init__(self, fragment, layout):
+        self.layout = layout
+        self.soup = BeautifulSoup(fragment, 'html.parser')
+        drinks = self.soup.select('[data-name="drinks"]')
+        self.drinks, self.extras = drinks[0], drinks[1]
+        if layout == 'layout-desktop':
+            self.track = self.drinks.parent.parent
+            self.pages = kids(self.track)
+            cards = [c for page in self.pages for c in kids(page)]
+        else:
+            self.list = self.drinks.parent
+            cards = kids(self.list)
+        self.dishes = [c for c in cards if c not in (self.drinks, self.extras)]
+
+    # -- dish card parts
+    @staticmethod
+    def dish_parts(card):
+        body = card.select_one('[data-name="Text"]')
+        texts = kids(kids(body)[0])
+        return {
+            'name': kids(texts[0])[0],
+            'description': texts[1],
+            'price': card.select_one('[data-name="Price row"] p'),
+            'photo': card.select_one('[data-name="Image"] img'),
+        }
+
+    # -- Drinks and Extras parts (same markup in both layouts)
+    def drink_groups(self):
+        body = kids(self.drinks)[2]
+        top, beer, wine, more = kids(body)
+        return {'items': top, 'beer': kids(beer)[1], 'wine': wine, 'more_items': more}
+
+    def extra_groups(self):
+        body = kids(self.extras)[2]
+        sauces, bread = kids(body)
+        return {'sauces': kids(sauces)[1], 'bread': bread}
+
+
+# ----------------------------------------------------------------------------
+# Rows of Drinks / Extras: "name ...... price"
+
+def row_name_parts(row):
+    holder = kids(row)[0]
+    parts = kids(holder)
+    while len(parts) == 1 and parts[0].name == 'div':     # Wine: extra wrapper
+        holder, parts = parts[0], kids(parts[0])
+    return holder, parts
+
+
+def read_row(row):
+    holder, parts = row_name_parts(row)
+    name = ' '.join(text(p) for p in parts) if parts and parts[0].name == 'div' else text(holder)
+    return name, parse_price(text(kids(row)[-1]))
+
+
+def write_name(row, name):
+    holder, parts = row_name_parts(row)
+    if parts and parts[0].name == 'div':                    # "Gull / Boli": one div per word
+        words = [w.strip() for w in re.split(r'(/)', name) if w.strip()]
+        model = parts[0]
+        for part in parts:
+            part.extract()
+        for word in words:
+            piece = copy.copy(model)
+            set_text(piece.find('p'), word)
+            holder.append(piece)
+    else:
+        set_text(holder.find('p'), name)
+
+
+def write_row(row, name, price, soup):
+    write_name(row, name)
+    set_price(kids(row)[-1].find('p'), price, soup)
+
+
+def rows_of(group):
+    return kids(group)
+
+
+def fill_rows(group, items, soup, lang_key='name_en'):
+    rows = rows_of(group)
+    model = copy.copy(rows[0])
+    for row in rows:
+        row.extract()
+    for item in items:
+        row = copy.copy(model)
+        write_row(row, item[lang_key], item['price'], soup)
+        group.append(row)
+
+
+# ----------------------------------------------------------------------------
+# Icelandic copy (locales/is.js holds the whole locale as JSON)
+
+LOCALE_HEAD = 'window.SEABARON_LOCALES.is = '
+
+
+def read_locale(path):
+    src = open(path, encoding='utf-8').read()
+    start = src.index(LOCALE_HEAD) + len(LOCALE_HEAD)
+    return json.loads(src[start:src.rindex(';')])
+
+
+def write_locale(folder, data):
+    pretty = json.dumps(data, ensure_ascii=False, indent=1)
+    with open(os.path.join(folder, 'is.js'), 'w', encoding='utf-8') as f:
+        f.write('/* Icelandic copy for the site. Menu entries come from content/menu.json. */\n')
+        f.write('window.SEABARON_LOCALES = window.SEABARON_LOCALES || {};\n')
+        f.write(LOCALE_HEAD + pretty + ';\n')
+    with open(os.path.join(folder, 'is.min.js'), 'w', encoding='utf-8') as f:
+        f.write('window.SEABARON_LOCALES=window.SEABARON_LOCALES||{},window.SEABARON_LOCALES.is=')
+        f.write(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
+
+
+def words(name):
+    return [w.strip() for w in name.split('/') if w.strip()]
+
+
+def icelandic(locale, english):
+    if '/' in english:                     # "Snorri / Ulfur": each word on its own
+        return ' / '.join(icelandic(locale, w) or w for w in words(english))
+    value = locale['text'].get(english)
+    if value is None:
+        return ''
+    if isinstance(value, str):
+        return value
+    variant = value.get('1') or next(iter(value.values()))
+    return ''.join(piece or '' for piece in variant)
+
+
+# ----------------------------------------------------------------------------
+# Reading the design's menu (the starting point of menu.json)
+
+def extract(page, locale):
+    menu = Menu(page[slice(*menu_bounds(page, 'layout-mobile'))], 'layout-mobile')
+
+    def row_item(row):
+        name, price = read_row(row)
+        return {'name_en': name, 'name_is': icelandic(locale, name), 'price': price}
+
+    dishes = []
+    for i, card in enumerate(menu.dishes):
+        part = menu.dish_parts(card)
+        name, description = text(part['name']), text(part['description'])
+        dishes.append({
+            'name_en': name,
+            'name_is': icelandic(locale, name),
+            'description_en': description,
+            'description_is': icelandic(locale, description),
+            'price': parse_price(text(part['price'])),
+            'category': DESIGN_CATEGORIES[i] if i < len(DESIGN_CATEGORIES) else 'specials',
+            'photo': f'/media/dishes/{slug(name)}.webp',
+        })
+
+    g = menu.drink_groups()
+    wine_row = kids(kids(g['wine'])[1])[0]
+    wine_name = ' '.join(text(p) for p in row_name_parts(wine_row)[1])
+    options = kids(kids(kids(wine_row)[1])[0])
+    glass, bottle = (parse_price(text(kids(o)[1])) for o in options)
+    e = menu.extra_groups()
+    bread_row = kids(kids(e['bread'])[1])[0]
+    return {
+        'dishes': dishes,
+        'drinks': {
+            'items': [row_item(r) for r in rows_of(g['items'])],
+            'beer': [row_item(r) for r in rows_of(g['beer'])],
+            'wine': {'name_en': wine_name, 'name_is': icelandic(locale, wine_name),
+                     'price_glass': glass, 'price_bottle': bottle},
+            'more_items': [row_item(r) for r in rows_of(g['more_items'])],
+        },
+        'extras': {
+            'sauces': [row_item(r) for r in rows_of(e['sauces'])],
+            'bread': row_item(bread_row),
+        },
+    }
+
+
+# ----------------------------------------------------------------------------
+# Photos of new dishes
+
+def photo_variants(photo):
+    """Resize an uploaded photo into dist/assets; returns (src, srcset)."""
+    from PIL import Image, ImageOps
+
+    source = os.path.join(ROOT, unquote(photo).lstrip('/'))
+    data = open(source, 'rb').read()
+    digest = hashlib.sha1(data).hexdigest()[:10]
+    image = ImageOps.exif_transpose(Image.open(source)).convert('RGB')
+    entries = []
+    for width in PHOTO_WIDTHS:
+        if width > image.width and width != PHOTO_WIDTHS[0]:
+            break
+        name = f'assets/dish-{digest}-{width}.webp'
+        out = os.path.join(DIST, name)
+        if not os.path.exists(out):
+            w = min(width, image.width)
+            image.resize((w, round(image.height * w / image.width)), Image.LANCZOS).save(
+                out, 'WEBP', quality=80, method=6)
+        entries.append((name, width))
+    src = next((n for n, w in entries if w == 480), entries[-1][0])
+    return src, ', '.join(f'{n} {w}w' for n, w in entries)
+
+
+def set_photo(img, photo, cache):
+    if photo not in cache:
+        cache[photo] = photo_variants(photo)
+    src, srcset = cache[photo]
+    img['src'] = src
+    img['srcset'] = srcset
+    img['class'] = ['cms-photo']
+    img['style'] = 'inset: 0px; width: 100%; height: 100%; object-fit: cover; max-width: 100%;'
+    img['alt'] = ''
+
+
+# ----------------------------------------------------------------------------
+# Building dist/
+
+def render():
+    page = open(os.path.join(TEMPLATE, 'index.html'), encoding='utf-8').read()
+    locale = read_locale(os.path.join(TEMPLATE, 'locales', 'is.js'))
+    design = extract(page, locale)
+    content = json.load(open(CONTENT, encoding='utf-8'))
+
+    if os.path.exists(DIST):
+        shutil.rmtree(DIST)
+    shutil.copytree(TEMPLATE, DIST)
+
+    # Which design card each photo belongs to (an unchanged photo keeps the
+    # design's own image, crop and sizes).
+    design_photo = {d['photo']: i for i, d in enumerate(design['dishes'])}
+    photo_cache = {}
+
+    # Icelandic: only what differs from the design is written.
+    def translate(en, is_, en0=None, is0=None):
+        if not (en and is_) or (en == en0 and is_ == is0):
+            return
+        if '/' in en and len(words(en)) == len(words(is_)):
+            for w_en, w_is in zip(words(en), words(is_)):
+                if w_en != w_is:
+                    locale['text'][w_en] = w_is
+        else:
+            locale['text'][en] = is_
+
+    for dish in content['dishes']:
+        base = design_photo.get(dish.get('photo'))
+        d0 = design['dishes'][base] if base is not None else {}
+        translate(dish['name_en'], dish.get('name_is'), d0.get('name_en'), d0.get('name_is'))
+        translate(dish['description_en'], dish.get('description_is'),
+                  d0.get('description_en'), d0.get('description_is'))
+
+    g0 = design['drinks']
+    for key in ('items', 'beer', 'more_items'):
+        old = {d['name_en']: d.get('name_is') for d in g0[key]}
+        for item in content['drinks'][key]:
+            translate(item['name_en'], item.get('name_is'), item['name_en'], old.get(item['name_en']))
+    wine, wine0 = content['drinks']['wine'], g0['wine']
+    translate(wine['name_en'], wine.get('name_is'), wine0['name_en'], wine0['name_is'])
+    old = {d['name_en']: d.get('name_is') for d in design['extras']['sauces']}
+    for item in content['extras']['sauces']:
+        translate(item['name_en'], item.get('name_is'), item['name_en'], old.get(item['name_en']))
+    bread, bread0 = content['extras']['bread'], design['extras']['bread']
+    translate(bread['name_en'], bread.get('name_is'), bread0['name_en'], bread0['name_is'])
+
+    for layout in LAYOUTS:
+        a, b = menu_bounds(page, layout)
+        menu = Menu(page[a:b], layout)
+        soup = menu.soup
+
+        cards = []
+        for dish in content['dishes']:
+            base = design_photo.get(dish.get('photo'))
+            card = copy.copy(menu.dishes[base if base is not None else GENERIC_CARD])
+            d0 = design['dishes'][base] if base is not None else {}
+            part = menu.dish_parts(card)
+            if dish['name_en'] != d0.get('name_en'):
+                set_text(part['name'], dish['name_en'])
+            if dish['description_en'] != d0.get('description_en'):
+                set_text(part['description'], dish['description_en'])
+            if dish['price'] != d0.get('price'):
+                set_price(part['price'], dish['price'], soup)
+            if base is None:
+                if dish.get('photo'):
+                    set_photo(part['photo'], dish['photo'], photo_cache)
+                if card.get('data-name'):
+                    card['data-name'] = 'dish'
+            category = dish.get('category') if dish.get('category') in CATEGORIES else 'specials'
+            card['data-category'] = category
+            cards.append(card)
+
+        drinks, extras = menu.drinks, menu.extras
+        drinks['data-category'], extras['data-category'] = 'drinks', 'extras'
+        g = menu.drink_groups()
+        for key in ('items', 'beer', 'more_items'):
+            fill_rows(g[key], content['drinks'][key], soup)
+        wine_row = kids(kids(g['wine'])[1])[0]
+        write_name(wine_row, wine['name_en'])
+        glass_row, bottle_row = kids(kids(kids(wine_row)[1])[0])
+        set_price(kids(glass_row)[1].find('p'), wine['price_glass'], soup)
+        set_price(kids(bottle_row)[1].find('p'), wine['price_bottle'], soup)
+
+        e = menu.extra_groups()
+        fill_rows(e['sauces'], content['extras']['sauces'], soup)
+        bread_row = kids(kids(e['bread'])[1])[0]
+        write_row(bread_row, bread['name_en'], bread['price'], soup)
+
+        cards += [drinks, extras]
+        if layout == 'layout-desktop':
+            model = copy.copy(menu.pages[0])
+            model.clear()
+            for p in menu.pages:
+                p.extract()
+            for start in range(0, len(cards), PER_PAGE):
+                page_el = copy.copy(model)
+                for card in cards[start:start + PER_PAGE]:
+                    page_el.append(card)
+                menu.track.append(page_el)
+        else:
+            for c in kids(menu.list):
+                c.extract()
+            for card in cards:
+                menu.list.append(card)
+
+        page = page[:a] + str(soup) + page[b:]
+
+    with open(os.path.join(DIST, 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(page)
+    write_locale(os.path.join(DIST, 'locales'), locale)
+    print(f'dist/ built: {len(content["dishes"])} dishes, {len(photo_cache)} new photos')
+
+
+def write_extracted():
+    page = open(os.path.join(TEMPLATE, 'index.html'), encoding='utf-8').read()
+    locale = read_locale(os.path.join(TEMPLATE, 'locales', 'is.js'))
+    data = extract(page, locale)
+    os.makedirs(os.path.dirname(CONTENT), exist_ok=True)
+    with open(CONTENT, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write('\n')
+    # Each dish's photo as the CMS shows it (the site itself keeps the
+    # design's own images and crops for these).
+    menu = Menu(page[slice(*menu_bounds(page, 'layout-mobile'))], 'layout-mobile')
+    os.makedirs(os.path.join(MEDIA, 'dishes'), exist_ok=True)
+    for dish, card in zip(data['dishes'], menu.dishes):
+        img = Menu.dish_parts(card)['photo']
+        largest = img['srcset'].split(',')[-1].split()[0].split('?')[0]
+        target = os.path.join(ROOT, dish['photo'].lstrip('/'))
+        if not os.path.exists(target):
+            shutil.copyfile(os.path.join(TEMPLATE, largest), target)
+    print('content/menu.json written')
+
+
+if __name__ == '__main__':
+    if '--extract' in sys.argv:
+        write_extracted()
+    else:
+        render()

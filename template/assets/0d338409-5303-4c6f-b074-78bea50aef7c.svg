@@ -1,0 +1,34 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="53" height="9.98228" viewBox="0 0 53 9.98228" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="stars">
+<rect id="Star" width="9.98228" height="9.98228" fill="url(#pattern0_0_366)"/>
+<rect id="Star_2" x="10.7544" width="9.98228" height="9.98228" fill="url(#pattern1_0_366)"/>
+<rect id="Star_3" x="21.5088" width="9.98228" height="9.98228" fill="url(#pattern2_0_366)"/>
+<rect id="Star_4" x="32.2629" width="9.98228" height="9.98228" fill="url(#pattern3_0_366)"/>
+<g id="Star_5">
+<rect id="Star_6" x="43.0172" width="9.98228" height="9.98228" fill="url(#pattern4_0_366)"/>
+<rect id="Star_7" width="4.99114" height="9.98228" transform="matrix(-1 0 0 1 53 0)" fill="url(#pattern5_0_366)"/>
+</g>
+</g>
+<defs>
+<pattern id="pattern0_0_366" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_0_366" transform="scale(0.01)"/>
+</pattern>
+<pattern id="pattern1_0_366" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_0_366" transform="scale(0.01)"/>
+</pattern>
+<pattern id="pattern2_0_366" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_0_366" transform="scale(0.01)"/>
+</pattern>
+<pattern id="pattern3_0_366" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_0_366" transform="scale(0.01)"/>
+</pattern>
+<pattern id="pattern4_0_366" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image0_0_366" transform="scale(0.01)"/>
+</pattern>
+<pattern id="pattern5_0_366" patternContentUnits="objectBoundingBox" width="1" height="1">
+<use xlink:href="#image1_0_366" transform="scale(0.02 0.01)"/>
+</pattern>
+<image id="image0_0_366" width="100" height="100" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAAE20lEQVR4nO3dW6ydQxTA8dWLWymKNo22QSQSlyKIUKWRNAjBC5EoEo1bVEiIElraRELcypMQT3iQIqWtW5sSpdE4rg8S0RJC3Pri2ss59C+TPWJnn73P/i4ze741M7/kS05Odva31qxkzt7zzawjkmVZlmVZlmWjAGcBz9lr7uhXZAMDzAFG+N8wcFrouJIFrGK0l0LHlSRgMrCjS0HM7/YPHV9ygCvpbUHo+JIDrBmjIK+Eji8pwIHAzjEKsguYEjrOZABX099VoeNMBvB6gYKsDR1nEoApdkrqx3wnOSh0vNEDrqG4haHjjR6wrkRB3ggdb9SAQzqWSvoxr50aOu5oAddT3rWh444WsKFCQdaHjjtKwNSS09V//gamhY4/OsAiqrshdPzRAd6pUZC3QscfFWC6nXqq+gc4NHQe0QBupr6bQucRDeA9BwXZGDqPKAAz7ZRTl3mPGaHzUQ+4FXduCZ2PesD7DguyKXQ+qgGzgN0OC2Le67DQeakF3I57t4XOSy1gyENBNofOSyXgCMfTVbsjQ+enDnAn/iwOnZ86wMceC/KhaGTWf4CTu1zzgPldrkuASzuuy4Drulxm9faOLte9wAr8exS4q8v9F/eId2GX3Mx1UY+xmNNj7KZXKcS+wKsDGJRUrQYmlSnI8tARJ2BpmYK8FjraBKwuU5D7Q0ebgPvKnr3YGDriiJmxnVy4ILYoE4Fljpa+sxbzRfdxYM9SxegojPkI96N9w6y6bcAFlQvRUZQZNTcZpG4zcLiTYrQVZYKdwupsNkh1itrDaTE6CnM28EPoTBX4BTjPWyE6ijLN7CwPnXGDvT3wbUfAOPOM2h6MyVrMJ9IHzPQ+0GJ0FMYsNH5vA0rZz8A50qBzGykvRm6otIrrU6JT2Ij95Dlemgo4Ffia+H2npvsQcADwAvFaAxwsmrRNYUWOMGsx0vgpqh/gFGAr+n1rHstKDEy7JOB59Ho5yiYEpv8IsB09dtppd5zECjgJ2ELzfZNMu0A7hX1Gc32aVFc6u5RvVkObvAwyQRJr7dp0cyUVwCM030OSCuArmm+rpAA4Hj2Ok9gB96DHEokd8BF6DEkCZ859nYrywcQ6S2LlqEXGoC2SWFVsQBbaOom4G7XGx7vDUXbJ7tM8v+kWSGyAF9FrpcQE2Bv4w/O0Muzx/X83OUgsgAs9DtYXbSdczc++uDlK0ATA054G6Rlgv7b77GN3m/v4rvOUxMDs0PBw4GcbcPEY9zzXwz3jeEYCnOl4YNYX2Vlud+ivdXzvM0Q74GFHg7HDdloYX3JvmOnC8JejGB4U7YAvHQzE58CJNWI4BvjEQRxbRDNgds0B2A08WaoNRe9Y9rJnN+qeKj5WtDLtI2ok/hNwvoeY5tc8z3K3aGXaIFVMepU5c+L5PIvZjVjFB6KRPUpd9vvA9kG2crU7KcuuIJicZoo2prV3yUSHgKMCtRLcVDLWG0Ub+31hMO0mamprI1L0DP6bovDZx66CW/znSUMApxfcoqTrGQlwRYGkVjZxiz+tfcfPFoj/colkMfFXDQ98aD1Q+y2KxUYTbI8k3nXehMX/H/xe/yrjCdECOAH4s2POXaJxtZTWTv2lHf+QzHxUni2a2PWjFbYdq67ge2+BfczmdHS312RZlmVZlmVZlolC/wIj8iSEFkvgVAAAAABJRU5ErkJggg=="/>
+<image id="image1_0_366" width="100" height="100" preserveAspectRatio="none" xlink:href="data:application/octet-stream;base64,"/>
+</defs>
+</svg>
