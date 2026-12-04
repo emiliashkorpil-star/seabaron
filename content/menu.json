@@ -1,6 +1,7 @@
 {
   "dishes": [
     {
+      "hidden": true,
       "name_en": "Lobster soup",
       "name_is": "Humarsúpa",
       "description_en": "Homemade lobster soup with tender langoustine and a rich seafood broth",
@@ -10,6 +11,7 @@
       "photo": "/media/dishes/lobster-soup.webp"
     },
     {
+      "hidden": true,
       "name_en": "Salmon skewer",
       "name_is": "Lax",
       "description_en": "Atlantic salmon with a naturally rich, buttery flavour",
@@ -19,6 +21,7 @@
       "photo": "/media/dishes/salmon-skewer.webp"
     },
     {
+      "hidden": true,
       "name_en": "Redfish skewer",
       "name_is": "Karfi",
       "description_en": "Icelandic redfish with delicate, flaky flesh and a subtly sweet taste",
@@ -28,6 +31,7 @@
       "photo": "/media/dishes/redfish-skewer.webp"
     },
     {
+      "hidden": true,
       "name_en": "Blue link skewer",
       "name_is": "Blálanga",
       "description_en": "Mild white fish with firm flesh and a delicate flavour",
@@ -37,6 +41,7 @@
       "photo": "/media/dishes/blue-link-skewer.webp"
     },
     {
+      "hidden": true,
       "name_en": "Tusk skewer",
       "name_is": "Keila",
       "description_en": "White fish with a firm texture and a slightly sweet taste",
@@ -46,6 +51,7 @@
       "photo": "/media/dishes/tusk-skewer.webp"
     },
     {
+      "hidden": true,
       "name_en": "Grilled tiger shrimps",
       "name_is": "Rækjur",
       "description_en": "Juicy tiger shrimps, lightly charred over the grill",
@@ -55,6 +61,7 @@
       "photo": "/media/dishes/grilled-tiger-shrimps.webp"
     },
     {
+      "hidden": true,
       "name_en": "Potato skewer",
       "name_is": "Kartöflur",
       "description_en": "Grilled potatoes with a golden exterior and soft centre",
@@ -64,6 +71,7 @@
       "photo": "/media/dishes/potato-skewer.webp"
     },
     {
+      "hidden": false,
       "name_en": "Vegetable skewer",
       "name_is": "Grænmetis­spjót",
       "description_en": "Seasonal vegetables, grilled to bring out their natural sweetness",
@@ -73,6 +81,7 @@
       "photo": "/media/dishes/vegetable-skewer.webp"
     },
     {
+      "hidden": false,
       "name_en": "Shark & brennivín",
       "name_is": "Hákarl og Brennivín",
       "description_en": "Traditional fermented Icelandic shark paired with shot of traditional spirit",
@@ -82,6 +91,7 @@
       "photo": "/media/dishes/shark-brennivin.webp"
     },
     {
+      "hidden": false,
       "name_en": "Winter lunch offer",
       "name_is": "Hádegis­tilboð vetrarins",
       "description_en": "From November to May, enjoy our soup and fish of the day, served from 11:30 AM to 2 PM",
@@ -89,30 +99,24 @@
       "price": 4700,
       "category": "specials",
       "photo": "/media/dishes/winter-lunch-offer.webp"
-    },
-    {
-      "name_en": "hddhdhh fhhdhh djhfhhh",
-      "name_is": "dufidifn dhnfudn duusufu",
-      "description_en": "dshbf8eu8euhuub\\U jdnffuhduhf uhhfhu fhuhhf sdff89hfuhew udhfuhwueh dhuhdfh fu9heuhf efuhf",
-      "description_is": "dshbf8eu8euhuub\\U jdnffuhduhf uhhfhu fhuhhf sdff89hfuhew udhfuhwueh dhuhdfh fu9heuhf efuhf",
-      "price": 2500,
-      "category": "seafood",
-      "photo": "/media/dishes/Group 37 1.png"
     }
   ],
   "drinks": {
     "items": [
       {
+        "hidden": false,
         "name_en": "Soda",
         "name_is": "Gos",
         "price": 700
       },
       {
+        "hidden": false,
         "name_en": "Apple juice",
         "name_is": "Eplasafi",
         "price": 250
       },
       {
+        "hidden": false,
         "name_en": "Coffee with refill",
         "name_is": "Kaffi með ábót",
         "price": 300
@@ -120,11 +124,13 @@
     ],
     "beer": [
       {
+        "hidden": false,
         "name_en": "Gull / Boli",
         "name_is": "Gull / Boli",
         "price": 700
       },
       {
+        "hidden": false,
         "name_en": "Snorri / Ulfur",
         "name_is": "Snorri / Úlfur",
         "price": 700
@@ -138,11 +144,13 @@
     },
     "more_items": [
       {
+        "hidden": false,
         "name_en": "Bar cider",
         "name_is": "Síder",
         "price": 700
       },
       {
+        "hidden": false,
         "name_en": "Brennivín shot",
         "name_is": "Brennivíns­staup",
         "price": 1200
@@ -152,21 +160,25 @@
   "extras": {
     "sauces": [
       {
+        "hidden": false,
         "name_en": "Garlic",
         "name_is": "Hvítlaukssósa",
         "price": 250
       },
       {
+        "hidden": false,
         "name_en": "Sweet chilli",
         "name_is": "Sæt chilisósa",
         "price": 250
       },
       {
+        "hidden": false,
         "name_en": "Chilli mayo",
         "name_is": "Chilimajónes",
         "price": 250
       },
       {
+        "hidden": false,
         "name_en": "Béarnaise",
         "name_is": "Bernaise",
         "price": 250
