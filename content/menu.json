@@ -120,29 +120,17 @@
         "name_en": "Coffee with refill",
         "name_is": "Kaffi með ábót",
         "price": 300
-      },
-      {
-        "hidden": false,
-        "name_en": "Hellooooo",
-        "name_is": "hII",
-        "price": 1200
-      },
-      {
-        "hidden": false,
-        "name_en": "cbcfhfhfgh",
-        "name_is": "fhfhfhfhfh",
-        "price": 100
       }
     ],
     "beer": [
       {
-        "hidden": false,
+        "hidden": true,
         "name_en": "Gull / Boli",
         "name_is": "Gull / Boli",
         "price": 700
       },
       {
-        "hidden": false,
+        "hidden": true,
         "name_en": "Snorri / Ulfur",
         "name_is": "Snorri / Úlfur",
         "price": 700
