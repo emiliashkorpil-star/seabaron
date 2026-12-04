@@ -18,7 +18,10 @@ content:
     label: Dishes
     description: Drag to change the order. Change everything you need, then press Save once.
     type: object
-    list: true
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name_en} · {price} ISK'
     fields:
     - name: name_en
       label: Name (English)
@@ -79,7 +82,10 @@ content:
     - name: items
       label: Drinks (top of the card)
       type: object
-      list: true
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name_en} · {price} ISK'
       fields:
       - name: name_en
         label: Name (English)
@@ -103,7 +109,10 @@ content:
       label: Beer
       description: Two names in one row are written with a slash, for example "Gull / Boli"
       type: object
-      list: true
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name_en} · {price} ISK'
       fields:
       - name: name_en
         label: Name (English)
@@ -150,7 +159,10 @@ content:
     - name: more_items
       label: Drinks (bottom of the card)
       type: object
-      list: true
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name_en} · {price} ISK'
       fields:
       - name: name_en
         label: Name (English)
@@ -177,7 +189,10 @@ content:
     - name: sauces
       label: Sauces
       type: object
-      list: true
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name_en} · {price} ISK'
       fields:
       - name: name_en
         label: Name (English)
