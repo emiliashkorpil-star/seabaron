@@ -420,7 +420,22 @@ def render():
         bread_row = kids(kids(e['bread'])[1])[0]
         write_row(bread_row, bread['name_en'], bread['price'], soup)
 
-        cards += [drinks, extras]
+        # A group with nothing left to show goes away with its title
+        # ("Beer", "Sauces"...), and so does a card with no groups.
+        empty = [
+            (g['items'], not content['drinks']['items']),
+            (g['beer'].parent, not content['drinks']['beer']),
+            (g['wine'], wine.get('hidden')),
+            (g['more_items'], not content['drinks']['more_items']),
+            (e['sauces'].parent, not content['extras']['sauces']),
+            (e['bread'], bread.get('hidden')),
+        ]
+        for group, gone in empty:
+            if gone:
+                group.extract()
+        shown_cards = [c for c in (drinks, extras) if kids(kids(c)[2])]
+
+        cards += shown_cards
         if layout == 'layout-desktop':
             model = copy.copy(menu.pages[0])
             model.clear()
