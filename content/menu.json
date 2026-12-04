@@ -1,7 +1,7 @@
 {
   "dishes": [
     {
-      "hidden": true,
+      "hidden": false,
       "name_en": "Lobster soup",
       "name_is": "Humarsúpa",
       "description_en": "Homemade lobster soup with tender langoustine and a rich seafood broth",
@@ -11,7 +11,7 @@
       "photo": "/media/dishes/lobster-soup.webp"
     },
     {
-      "hidden": true,
+      "hidden": false,
       "name_en": "Salmon skewer",
       "name_is": "Lax",
       "description_en": "Atlantic salmon with a naturally rich, buttery flavour",
@@ -21,7 +21,7 @@
       "photo": "/media/dishes/salmon-skewer.webp"
     },
     {
-      "hidden": true,
+      "hidden": false,
       "name_en": "Redfish skewer",
       "name_is": "Karfi",
       "description_en": "Icelandic redfish with delicate, flaky flesh and a subtly sweet taste",
@@ -31,7 +31,7 @@
       "photo": "/media/dishes/redfish-skewer.webp"
     },
     {
-      "hidden": true,
+      "hidden": false,
       "name_en": "Blue link skewer",
       "name_is": "Blálanga",
       "description_en": "Mild white fish with firm flesh and a delicate flavour",
@@ -41,7 +41,7 @@
       "photo": "/media/dishes/blue-link-skewer.webp"
     },
     {
-      "hidden": true,
+      "hidden": false,
       "name_en": "Tusk skewer",
       "name_is": "Keila",
       "description_en": "White fish with a firm texture and a slightly sweet taste",
@@ -51,7 +51,7 @@
       "photo": "/media/dishes/tusk-skewer.webp"
     },
     {
-      "hidden": true,
+      "hidden": false,
       "name_en": "Grilled tiger shrimps",
       "name_is": "Rækjur",
       "description_en": "Juicy tiger shrimps, lightly charred over the grill",
@@ -61,7 +61,7 @@
       "photo": "/media/dishes/grilled-tiger-shrimps.webp"
     },
     {
-      "hidden": true,
+      "hidden": false,
       "name_en": "Potato skewer",
       "name_is": "Kartöflur",
       "description_en": "Grilled potatoes with a golden exterior and soft centre",
@@ -110,13 +110,13 @@
         "price": 700
       },
       {
-        "hidden": false,
+        "hidden": true,
         "name_en": "Apple juice",
         "name_is": "Eplasafi",
         "price": 250
       },
       {
-        "hidden": false,
+        "hidden": true,
         "name_en": "Coffee with refill",
         "name_is": "Kaffi með ábót",
         "price": 300
@@ -137,7 +137,7 @@
       }
     ],
     "wine": {
-      "name_en": "Red / White",
+      "name_en": "Red",
       "name_is": "Rautt ",
       "price_glass": 1800,
       "price_bottle": 4700
