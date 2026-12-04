@@ -110,16 +110,28 @@
         "price": 700
       },
       {
-        "hidden": true,
+        "hidden": false,
         "name_en": "Apple juice",
         "name_is": "Eplasafi",
         "price": 250
       },
       {
-        "hidden": true,
+        "hidden": false,
         "name_en": "Coffee with refill",
         "name_is": "Kaffi með ábót",
         "price": 300
+      },
+      {
+        "hidden": false,
+        "name_en": "Hellooooo",
+        "name_is": "hII",
+        "price": 1200
+      },
+      {
+        "hidden": false,
+        "name_en": "cbcfhfhfgh",
+        "name_is": "fhfhfhfhfh",
+        "price": 100
       }
     ],
     "beer": [
@@ -137,8 +149,8 @@
       }
     ],
     "wine": {
-      "name_en": "Red",
-      "name_is": "Rautt ",
+      "name_en": "Red / White",
+      "name_is": "Rautt / Hvitt",
       "price_glass": 1800,
       "price_bottle": 4700
     },
