@@ -124,19 +124,20 @@
     ],
     "beer": [
       {
-        "hidden": true,
+        "hidden": false,
         "name_en": "Gull / Boli",
         "name_is": "Gull / Boli",
         "price": 700
       },
       {
-        "hidden": true,
+        "hidden": false,
         "name_en": "Snorri / Ulfur",
         "name_is": "Snorri / Úlfur",
         "price": 700
       }
     ],
     "wine": {
+      "hidden": false,
       "name_en": "Red / White",
       "name_is": "Rautt / Hvitt",
       "price_glass": 1800,
@@ -185,6 +186,7 @@
       }
     ],
     "bread": {
+      "hidden": false,
       "name_en": "8 pieces",
       "name_is": "8 stk.",
       "price": 250
