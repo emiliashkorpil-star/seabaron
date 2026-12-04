@@ -1,6 +1,6 @@
 # Sægreifinn / Seabaron website
 
-Live: https://seabaron-reykjavik.netlify.app
+Live (test): https://seabarontest.netlify.app
 
 ## How it fits together
 
