@@ -327,6 +327,10 @@ def render():
     locale = read_locale(os.path.join(TEMPLATE, 'locales', 'is.js'))
     design = extract(page, locale)
     content = json.load(open(CONTENT, encoding='utf-8'))
+    # Dishes are shown grouped by category (Seafood, Vegetarian, Specials),
+    # in the CMS order inside each group.
+    category_of = lambda d: d.get('category') if d.get('category') in CATEGORIES else 'specials'
+    content['dishes'].sort(key=lambda d: CATEGORIES.index(category_of(d)))
 
     if os.path.exists(DIST):
         shutil.rmtree(DIST)

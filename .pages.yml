@@ -16,7 +16,7 @@ content:
   fields:
   - name: dishes
     label: Dishes
-    description: Drag to change the order. Change everything you need, then press Save once.
+    description: 'On the site dishes are grouped by category: Seafood, then Vegetarian, then Specials. Drag to change the order inside a category. Change everything you need, then press Save once.'
     type: object
     list:
       collapsible:
@@ -40,13 +40,13 @@ content:
       type: text
       required: true
       options:
-        maxlength: 85
+        maxlength: 86
     - name: description_is
       label: Description (Icelandic)
       type: text
       required: true
       options:
-        maxlength: 85
+        maxlength: 88
     - name: price
       label: Price (ISK)
       description: Just the number, for example 2890
@@ -56,7 +56,7 @@ content:
         min: 0
     - name: category
       label: Category
-      description: Which button on the phone menu scrolls to this dish
+      description: The dish is shown in this group on the site, and the matching button on the phone menu scrolls to it
       type: select
       required: true
       default: seafood
