@@ -40,13 +40,13 @@ content:
       type: text
       required: true
       options:
-        maxlength: 90
+        maxlength: 85
     - name: description_is
       label: Description (Icelandic)
       type: text
       required: true
       options:
-        maxlength: 90
+        maxlength: 85
     - name: price
       label: Price (ISK)
       description: Just the number, for example 2890
