@@ -306,6 +306,9 @@ def photo_variants(photo):
 
 
 def set_photo(img, photo, cache):
+    if not os.path.exists(os.path.join(ROOT, unquote(photo).lstrip('/'))):
+        print(f'warning: photo {photo} not found, the card keeps its default photo')
+        return
     if photo not in cache:
         cache[photo] = photo_variants(photo)
     src, srcset = cache[photo]
