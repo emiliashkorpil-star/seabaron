@@ -10,6 +10,15 @@
       "photo": "/media/dishes/lobster-soup.webp"
     },
     {
+      "name_en": "Blue link skewer",
+      "name_is": "Blálanga",
+      "description_en": "Mild white fish with firm flesh and a delicate flavour",
+      "description_is": "Ljúffengur, mildur hvítur fiskur með léttri áferð og fínlegu bragði.",
+      "price": 2790,
+      "category": "seafood",
+      "photo": "/media/dishes/blue-link-skewer.webp"
+    },
+    {
       "name_en": "Salmon skewer",
       "name_is": "Lax",
       "description_en": "Atlantic salmon with a naturally rich, buttery flavour",
@@ -28,20 +37,11 @@
       "photo": "/media/dishes/redfish-skewer.webp"
     },
     {
-      "name_en": "Blue link skewer",
-      "name_is": "Blálanga",
-      "description_en": "Mild white fish with firm flesh and a delicate flavour",
-      "description_is": "Ljúffengur, mildur hvítur fiskur með léttri áferð og fínlegu bragði.",
-      "price": 2790,
-      "category": "seafood",
-      "photo": "/media/dishes/blue-link-skewer.webp"
-    },
-    {
       "name_en": "Tusk skewer",
       "name_is": "Keila",
       "description_en": "White fish with a firm texture and a slightly sweet taste",
       "description_is": "Gómsætur og saðsamur hvítur fiskur með þéttri áferð og örlítið sætu bragði.",
-      "price": 2790,
+      "price": 1000,
       "category": "seafood",
       "photo": "/media/dishes/tusk-skewer.webp"
     },
@@ -73,15 +73,6 @@
       "photo": "/media/dishes/vegetable-skewer.webp"
     },
     {
-      "name_en": "Shark & brennivín",
-      "name_is": "Hákarl og Brennivín",
-      "description_en": "Traditional fermented Icelandic shark paired with a shot of traditional spirit",
-      "description_is": "Kæstur hákarl og brennivínsstaup, eins og lög gera ráð fyrir",
-      "price": 1500,
-      "category": "specials",
-      "photo": "/media/dishes/shark-brennivin.webp"
-    },
-    {
       "name_en": "Winter lunch offer",
       "name_is": "Hádegis­tilboð vetrarins",
       "description_en": "From November to May, enjoy our soup and fish of the day, served from 11:30 AM to 2 PM",
@@ -89,6 +80,15 @@
       "price": 4700,
       "category": "specials",
       "photo": "/media/dishes/winter-lunch-offer.webp"
+    },
+    {
+      "name_en": "Shark & brennivín",
+      "name_is": "Hákarl og Brennivín",
+      "description_en": "HAHAAHAHAHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH",
+      "description_is": "Kæstur hákarl og brennivínsstaup, eins og lög gera ráð fyrir",
+      "price": 1500,
+      "category": "specials",
+      "photo": "/media/dishes/shark-brennivin.webp"
     }
   ],
   "drinks": {
