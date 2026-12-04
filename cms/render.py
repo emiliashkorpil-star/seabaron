@@ -327,6 +327,12 @@ def render():
     locale = read_locale(os.path.join(TEMPLATE, 'locales', 'is.js'))
     design = extract(page, locale)
     content = json.load(open(CONTENT, encoding='utf-8'))
+    # Items marked "Hide from the site" stay in the CMS but are left out here.
+    shown = lambda items: [i for i in items if not i.get('hidden')]
+    content['dishes'] = shown(content['dishes'])
+    for key in ('items', 'beer', 'more_items'):
+        content['drinks'][key] = shown(content['drinks'][key])
+    content['extras']['sauces'] = shown(content['extras']['sauces'])
     # Dishes are shown grouped by category (Seafood, Vegetarian, Specials),
     # in the CMS order inside each group.
     category_of = lambda d: d.get('category') if d.get('category') in CATEGORIES else 'specials'

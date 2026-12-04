@@ -23,6 +23,11 @@ content:
         collapsed: true
         summary: '{name_en} · {price} ISK'
     fields:
+    - name: hidden
+      label: Hide from the site
+      description: Turn on to hide this item for now without deleting it. Turn off to show it again.
+      type: boolean
+      default: false
     - name: name_en
       label: Name (English)
       type: string
@@ -87,6 +92,11 @@ content:
           collapsed: true
           summary: '{name_en} · {price} ISK'
       fields:
+      - name: hidden
+        label: Hide from the site
+        description: Turn on to hide this item for now without deleting it. Turn off to show it again.
+        type: boolean
+        default: false
       - name: name_en
         label: Name (English)
         type: string
@@ -114,6 +124,11 @@ content:
           collapsed: true
           summary: '{name_en} · {price} ISK'
       fields:
+      - name: hidden
+        label: Hide from the site
+        description: Turn on to hide this item for now without deleting it. Turn off to show it again.
+        type: boolean
+        default: false
       - name: name_en
         label: Name (English)
         type: string
@@ -164,6 +179,11 @@ content:
           collapsed: true
           summary: '{name_en} · {price} ISK'
       fields:
+      - name: hidden
+        label: Hide from the site
+        description: Turn on to hide this item for now without deleting it. Turn off to show it again.
+        type: boolean
+        default: false
       - name: name_en
         label: Name (English)
         type: string
@@ -194,6 +214,11 @@ content:
           collapsed: true
           summary: '{name_en} · {price} ISK'
       fields:
+      - name: hidden
+        label: Hide from the site
+        description: Turn on to hide this item for now without deleting it. Turn off to show it again.
+        type: boolean
+        default: false
       - name: name_en
         label: Name (English)
         type: string
