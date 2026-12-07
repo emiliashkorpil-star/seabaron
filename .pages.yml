@@ -269,3 +269,65 @@ content:
         required: true
         options:
           min: 0
+- name: hours
+  label: Opening hours
+  type: file
+  path: content/hours.json
+  format: json
+  fields:
+  - name: rows
+    label: Opening hours
+    description: Up to six rows. Hide a row you do not need right now instead of deleting it. Change everything you need, then press Save once.
+    type: object
+    list:
+      max: 6
+      collapsible:
+        collapsed: true
+        summary: '{label_en} {open_1}-{close_1} {open_2}-{close_2}'
+    fields:
+    - name: hidden
+      label: Hide from the site
+      description: Turn on to hide this row for now without deleting it. Turn off to show it again.
+      type: boolean
+      default: false
+    - name: label_en
+      label: Day (English)
+      description: At most 9 characters, like "Every day" or "Dec 24"
+      type: string
+      required: true
+      options:
+        maxlength: 9
+    - name: label_is
+      label: Day (Icelandic)
+      description: At most 9 characters, like "Alla daga" or "24. des"
+      type: string
+      required: true
+      options:
+        maxlength: 9
+    - name: open_1
+      label: Opens
+      type: string
+      required: true
+      options:
+        maxlength: 5
+      description: For example 11:30
+    - name: close_1
+      label: Closes
+      type: string
+      required: true
+      options:
+        maxlength: 5
+      description: For example 17:00
+    - name: open_2
+      label: Opens again (optional)
+      type: string
+      required: false
+      options:
+        maxlength: 5
+      description: Leave both empty if there is no evening opening
+    - name: close_2
+      label: Closes again (optional)
+      type: string
+      required: false
+      options:
+        maxlength: 5

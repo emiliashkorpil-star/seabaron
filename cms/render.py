@@ -320,6 +320,127 @@ def set_photo(img, photo, cache):
 
 
 # ----------------------------------------------------------------------------
+# Opening hours (content/hours.json): up to six rows "label  open-close  open-close"
+# in the Visit section (desktop and phone) and in the phone menu.
+
+HOURS = os.path.join(ROOT, 'content', 'hours.json')
+HOURS_CONTAINERS = (('f292', 'd'), ('f631', 'm'), ('f676', 'b'))
+HOURS_CSS = """<style id="cms-hours">
+.hours-rows{display:grid;grid-template-columns:repeat(3,max-content);column-gap:0;row-gap:var(--hr-gap);align-items:center;flex-shrink:0;position:relative}
+.hours-rows>*,.hours-rows>*>:nth-child(2){display:contents}
+.hours-rows>*>:first-child{justify-self:start;grid-column:1}
+.hours-rows>*>:nth-child(2)>:nth-child(1){margin-left:var(--hr-g1);grid-column:2;justify-self:start}
+.hours-rows>*>:nth-child(2)>:nth-child(2){margin-left:var(--hr-g2);grid-column:3;justify-self:start}
+.hours-rows--d{--hr-gap:calc(16 * var(--u));--hr-g1:calc(25 * var(--u));--hr-g2:calc(17 * var(--u));justify-content:start;align-items:flex-start;width:100%}
+.hours-rows--m{--hr-gap:calc(8 * var(--u));--hr-g1:calc(16.489 * var(--u));--hr-g2:calc(11.213 * var(--u));justify-content:center;width:100%}
+.hours-rows--b{--hr-gap:calc(8 * var(--u));--hr-g1:calc(6 * var(--u));--hr-g2:calc(11.213 * var(--u));justify-content:start;width:100%}
+</style>
+<script>
+/* Extra opening-hours rows: the Visit section grows by their height. */
+(function () {
+  var queued = false;
+  function reset(section) {
+    if (section.dataset.cmsHeight) section.style.setProperty('height', section.dataset.cmsHeight);
+    else section.style.removeProperty('height');
+  }
+  function fit() {
+    queued = false;
+    document.querySelectorAll('section .hours-rows').forEach(function (rows) {
+      var section = rows.closest('section');
+      if (!('cmsHeight' in section.dataset)) section.dataset.cmsHeight = section.style.height || '';
+      reset(section);
+      var first = rows.firstElementChild;
+      if (!first || rows.children.length < 2) return;
+      // How much taller the extra rows make the info block
+      var rowsTop = rows.getBoundingClientRect().top, firstBottom = rowsTop;
+      first.querySelectorAll('p').forEach(function (p) { firstBottom = Math.max(firstBottom, p.parentElement.getBoundingClientRect().bottom); });
+      var extra = rows.getBoundingClientRect().bottom - firstBottom;
+      var info = section;
+      for (var el = rows; el.parentElement && el.parentElement !== section; el = el.parentElement) info = el.parentElement;
+      var infoBottom = info.getBoundingClientRect().bottom, lowestOther = -Infinity;
+      section.querySelectorAll('img, p, a, h2').forEach(function (el) {
+        if (info.contains(el) || !el.offsetParent) return;
+        var r = el.getBoundingClientRect();
+        if (r.height > 0) lowestOther = Math.max(lowestOther, r.bottom);
+      });
+      // The section only grows by what now reaches past its lowest part
+      var grow = infoBottom - Math.max(infoBottom - extra, lowestOther);
+      if (grow > 0) section.style.setProperty('height', (section.getBoundingClientRect().height + grow) + 'px', 'important');
+    });
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(function () { setTimeout(fit, 0); }); } }
+  new MutationObserver(queue).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener('resize', function () {
+    document.querySelectorAll('section[data-cms-height]').forEach(reset);
+    queue();
+  });
+  addEventListener('load', queue);
+  document.addEventListener('load', queue, true);
+  if (document.fonts) document.fonts.ready.then(queue);
+})();
+</script>"""
+
+
+def element_end(page, start):
+    """End index of the <div> that opens at `start` (counts nested divs)."""
+    depth, pos = 0, start
+    tag = re.compile(r'<(/?)div\b[^>]*>')
+    while True:
+        m = tag.search(page, pos)
+        depth += -1 if m.group(1) else 1
+        pos = m.end()
+        if depth == 0:
+            return pos
+
+
+def hours_rows_of(row):
+    """(label <p>, [open1, close1, open2, close2] <p>s, shift-2 element)."""
+    label_box, times = kids(row)[0], kids(row)[1]
+    shifts = kids(times)
+    stamps = [p for shift in shifts for p in shift.find_all('p')]
+    return label_box.find('p'), stamps, shifts[1] if len(shifts) > 1 else None
+
+
+def render_hours(page, rows, locale):
+    shown = [r for r in rows if not r.get('hidden')]
+    for r in shown:
+        if r.get('label_en') and r.get('label_is'):
+            locale['text'][r['label_en']] = r['label_is']
+    for cls, kind in HOURS_CONTAINERS:
+        pos = 0
+        while True:
+            a = page.find(f'<div class="{cls}"', pos)
+            if a < 0:
+                break
+            b = element_end(page, a)
+            if 'Every day' not in page[a:b] and 'hours-rows' not in page[a:b]:
+                pos = b
+                continue
+            soup = BeautifulSoup(page[a:b], 'html.parser')
+            box = soup.find('div')
+            row = kids(box)[0]
+            wrap = soup.new_tag('div', attrs={'class': f'hours-rows hours-rows--{kind}'})
+            for r in shown:
+                copy_row = copy.copy(row)
+                label, stamps, second = hours_rows_of(copy_row)
+                set_text(label, r['label_en'])
+                values = [r.get('open_1'), r.get('close_1'), r.get('open_2'), r.get('close_2')]
+                for p, v in zip(stamps, values):
+                    if v:
+                        set_text(p, v.strip())
+                if second is not None and not (r.get('open_2') and r.get('close_2')):
+                    second.extract()
+                wrap.append(copy_row)
+            row.replace_with(wrap)
+            if not shown:
+                wrap.extract()
+            html = str(soup)
+            page = page[:a] + html + page[b:]
+            pos = a + len(html)
+    return page.replace('</body>', HOURS_CSS + '</body>', 1)
+
+
+# ----------------------------------------------------------------------------
 # Building dist/
 
 def render():
@@ -453,6 +574,9 @@ def render():
                 menu.list.append(card)
 
         page = page[:a] + str(soup) + page[b:]
+
+    if os.path.exists(HOURS):
+        page = render_hours(page, json.load(open(HOURS, encoding='utf-8'))['rows'], locale)
 
     with open(os.path.join(DIST, 'index.html'), 'w', encoding='utf-8') as f:
         f.write(page)
