@@ -8707,25 +8707,30 @@ html[data-input="pointer"] .policy-close:focus-visible {
 }
 
 /* Navigation sheet: "Story" and "Visit us" start with a drawn letter that
-   is a separate element. The letter and the rest of the word light up and
-   work as one link (script.js forwards a tap on the letter). */
+   is a separate element. Taps go through the letter to the word's link,
+   whose tap zone reaches over the letter, so the letter and the word are
+   one target and light up together. */
 .burger .f670,
 .burger .f685 {
-  cursor: pointer;
-  pointer-events: auto;
+  pointer-events: none;
 }
 
-.burger:has(.f670:hover, .f670:active) a[href="#story"],
-.burger:has(.f685:hover, .f685:active) a[href="#visit"] {
+.burger a[href="#story"],
+.burger a[href="#visit"] {
+  position: relative;
+}
+
+.burger a[href="#story"]::before,
+.burger a[href="#visit"]::before {
+  content: "";
+  position: absolute;
+  inset: calc(-6 * var(--u)) 0 calc(-6 * var(--u)) calc(-10 * var(--u));
+}
+
+.burger:has(a[href="#story"]:hover) .f671,
+.burger:has(a[href="#story"]:active) .f671,
+.burger:has(a[href="#story"]:focus-visible) .f671 {
   color: var(--aqua, #2ba8b4);
-}
-
-.burger:has(.f670:hover, .f670:active) .f671 {
-  color: var(--aqua, #2ba8b4);
-}
-
-.burger:has(.f685:hover, .f685:active) .f685 {
-  background: var(--aqua, #2ba8b4);
 }
 
 /* Bigger tap areas for small links and buttons on phones and tablets
