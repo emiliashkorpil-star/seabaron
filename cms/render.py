@@ -333,6 +333,7 @@ HOURS_CSS = """<style id="cms-hours">
 .hours-rows>*>:nth-child(2)>:nth-child(2){margin-left:var(--hr-g2);grid-column:3;justify-self:start}
 .hours-rows--d{--hr-gap:calc(16 * var(--u));--hr-g1:calc(25 * var(--u));--hr-g2:calc(17 * var(--u));justify-content:start;align-items:flex-start;width:100%}
 .hours-rows--m{--hr-gap:calc(8 * var(--u));--hr-g1:calc(16.489 * var(--u));--hr-g2:calc(11.213 * var(--u));justify-content:center;width:100%}
+.design.burger{min-height:calc((var(--nav-info-end, 651) + 166) * var(--u))}
 .hours-rows--b{--hr-gap:calc(8 * var(--u));--hr-g1:calc(6 * var(--u));--hr-g2:calc(11.213 * var(--u));justify-content:start;width:100%}
 </style>
 <script>
