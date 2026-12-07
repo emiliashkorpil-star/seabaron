@@ -8727,10 +8727,28 @@ html[data-input="pointer"] .policy-close:focus-visible {
   inset: calc(-6 * var(--u)) 0 calc(-6 * var(--u)) calc(-10 * var(--u));
 }
 
-.burger:has(a[href="#story"]:hover) .f671,
-.burger:has(a[href="#story"]:active) .f671,
-.burger:has(a[href="#story"]:focus-visible) .f671 {
-  color: var(--aqua, #2ba8b4);
+/* One lit state for letter and word (script.js sets .is-lit on both). */
+.burger a[href="#story"]:not(.is-lit),
+.burger a[href="#visit"]:not(.is-lit) {
+  color: inherit !important;
+}
+
+.burger a[href="#story"].is-lit,
+.burger a[href="#visit"].is-lit,
+.burger .f670.is-lit .f671 {
+  color: var(--aqua, #2ba8b4) !important;
+}
+
+.burger .f670:not(.is-lit) .f671 {
+  color: var(--espresso, #221b14) !important;
+}
+
+.burger .f685.is-lit {
+  background: var(--aqua, #2ba8b4) !important;
+}
+
+.burger .f685:not(.is-lit) {
+  background: var(--espresso, #221b14) !important;
 }
 
 /* Bigger tap areas for small links and buttons on phones and tablets

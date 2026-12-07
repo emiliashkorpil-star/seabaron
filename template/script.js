@@ -446,12 +446,28 @@
     }
 
     // The drawn first letters of "Story" and "Visit us" are separate
-    // elements: a tap on one is a tap on its word's link.
+    // elements. Taps pass through them to the word's link (styles), and the
+    // letter and the word light up together: one class on both, set from
+    // the link's own pointer and focus events.
     for (const [letter, href] of [['.burger .f670', '#story'], ['.burger .f685', '#visit']]) {
       const el = root.querySelector(letter);
       const link = root.querySelector(`.burger a[href="${href}"]`);
       if (!el || !link) continue;
-      el.addEventListener('click', () => link.click());
+      let timer = 0;
+      const lit = (on) => {
+        clearTimeout(timer);
+        link.classList.toggle('is-lit', on);
+        el.classList.toggle('is-lit', on);
+      };
+      link.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') lit(true); });
+      link.addEventListener('pointerleave', () => lit(false));
+      link.addEventListener('pointerdown', () => lit(true));
+      link.addEventListener('pointerup', (e) => {
+        if (e.pointerType !== 'mouse') timer = setTimeout(() => lit(false), 180);
+      });
+      link.addEventListener('pointercancel', () => lit(false));
+      link.addEventListener('focus', () => lit(link.matches(':focus-visible')));
+      link.addEventListener('blur', () => lit(false));
     }
 
     root.querySelectorAll('img').forEach((img) => {
