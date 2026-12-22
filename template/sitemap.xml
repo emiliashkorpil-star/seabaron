@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://seabaron.is/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seabaron.is/"/>
+    <xhtml:link rel="alternate" hreflang="is" href="https://seabaron.is/is/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seabaron.is/"/>
+  </url>
+  <url>
+    <loc>https://seabaron.is/is/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://seabaron.is/"/>
+    <xhtml:link rel="alternate" hreflang="is" href="https://seabaron.is/is/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://seabaron.is/"/>
+  </url>
+</urlset>

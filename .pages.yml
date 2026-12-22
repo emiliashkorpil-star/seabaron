@@ -1,0 +1,346 @@
+# Pages CMS (app.pagescms.org): what the owner can edit.
+media:
+  input: media
+  output: /media
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+content:
+- name: menu
+  label: Menu
+  type: file
+  path: content/menu.json
+  format: json
+  fields:
+  - name: dishes
+    label: Dishes
+    description: 'On the site dishes are grouped by category: Seafood, then Vegetarian, then Specials. Drag to change the order inside a category. Change everything you need, then press Save once.'
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{name_en} · {price} ISK'
+    fields:
+    - name: hidden
+      label: Hide from the site
+      description: Turn on to hide this item for now without deleting it. Turn off to show it again.
+      type: boolean
+      default: false
+    - name: name_en
+      label: Name (English)
+      type: string
+      required: true
+      options:
+        maxlength: 22
+    - name: name_is
+      label: Name (Icelandic)
+      type: string
+      required: true
+      options:
+        maxlength: 24
+    - name: description_en
+      label: Description (English)
+      type: text
+      required: true
+      options:
+        maxlength: 90
+    - name: description_is
+      label: Description (Icelandic)
+      type: text
+      required: true
+      options:
+        maxlength: 90
+    - name: price
+      label: Price (ISK)
+      description: Just the number, for example 2890
+      type: number
+      required: true
+      options:
+        min: 0
+    - name: category
+      label: Category
+      description: The dish is shown in this group on the site, and the matching button on the phone menu scrolls to it
+      type: select
+      required: true
+      default: seafood
+      options:
+        values:
+        - value: seafood
+          label: Seafood
+        - value: vegetarian
+          label: Vegetarian
+        - value: specials
+          label: Specials
+    - name: photo
+      label: Photo
+      description: A landscape photo of the dish works best
+      type: image
+      required: true
+      options:
+        path: media/dishes
+  - name: drinks
+    label: Drinks
+    type: object
+    fields:
+    - name: items
+      label: Drinks (top of the card)
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name_en} · {price} ISK'
+      fields:
+      - name: hidden
+        label: Hide from the site
+        description: Turn on to hide this item for now without deleting it. Turn off to show it again.
+        type: boolean
+        default: false
+      - name: name_en
+        label: Name (English)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: name_is
+        label: Name (Icelandic)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: price
+        label: Price (ISK)
+        type: number
+        required: true
+        options:
+          min: 0
+    - name: beer
+      label: Beer
+      description: Two names in one row are written with a slash, for example "Gull / Boli"
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name_en} · {price} ISK'
+      fields:
+      - name: hidden
+        label: Hide from the site
+        description: Turn on to hide this item for now without deleting it. Turn off to show it again.
+        type: boolean
+        default: false
+      - name: name_en
+        label: Name (English)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: name_is
+        label: Name (Icelandic)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: price
+        label: Price (ISK)
+        type: number
+        required: true
+        options:
+          min: 0
+    - name: wine
+      label: Wine
+      type: object
+      fields:
+      - name: hidden
+        label: Hide from the site
+        description: Turn on to hide this item for now without deleting it. Turn off to show it again.
+        type: boolean
+        default: false
+      - name: name_en
+        label: Name (English)
+        type: string
+        required: true
+      - name: name_is
+        label: Name (Icelandic)
+        type: string
+        required: true
+      - name: price_glass
+        label: Price per glass (ISK)
+        type: number
+        required: true
+        options:
+          min: 0
+      - name: price_bottle
+        label: Price per bottle (ISK)
+        type: number
+        required: true
+        options:
+          min: 0
+      - name: price_bottle_2
+        label: Second bottle price (optional)
+        description: 'For a row with two wines, like Red / White: the second wine''s bottle price'
+        type: number
+        required: false
+        options:
+          min: 0
+      description: 'Two wines with the same glass price can share one row, like "Red / White": put the second bottle price in its own field'
+      list:
+        max: 3
+        collapsible:
+          collapsed: true
+          summary: '{name_en} · {price_glass} / {price_bottle} ISK'
+    - name: more_items
+      label: Drinks (bottom of the card)
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name_en} · {price} ISK'
+      fields:
+      - name: hidden
+        label: Hide from the site
+        description: Turn on to hide this item for now without deleting it. Turn off to show it again.
+        type: boolean
+        default: false
+      - name: name_en
+        label: Name (English)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: name_is
+        label: Name (Icelandic)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: price
+        label: Price (ISK)
+        type: number
+        required: true
+        options:
+          min: 0
+  - name: extras
+    label: Extras
+    type: object
+    fields:
+    - name: sauces
+      label: Sauces
+      type: object
+      list:
+        collapsible:
+          collapsed: true
+          summary: '{name_en} · {price} ISK'
+      fields:
+      - name: hidden
+        label: Hide from the site
+        description: Turn on to hide this item for now without deleting it. Turn off to show it again.
+        type: boolean
+        default: false
+      - name: name_en
+        label: Name (English)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: name_is
+        label: Name (Icelandic)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: price
+        label: Price (ISK)
+        type: number
+        required: true
+        options:
+          min: 0
+    - name: bread
+      label: Bread
+      type: object
+      fields:
+      - name: hidden
+        label: Hide from the site
+        description: Turn on to hide this item for now without deleting it. Turn off to show it again.
+        type: boolean
+        default: false
+      - name: name_en
+        label: Name (English)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: name_is
+        label: Name (Icelandic)
+        type: string
+        required: true
+        options:
+          maxlength: 24
+      - name: price
+        label: Price (ISK)
+        type: number
+        required: true
+        options:
+          min: 0
+- name: hours
+  label: Opening hours
+  type: file
+  path: content/hours.json
+  format: json
+  fields:
+  - name: rows
+    label: Opening hours
+    description: Up to six rows. Hide a row you do not need right now instead of deleting it. Change everything you need, then press Save once.
+    type: object
+    list:
+      max: 6
+      collapsible:
+        collapsed: true
+        summary: '{label_en} {open_1}-{close_1} {open_2}-{close_2}'
+    fields:
+    - name: hidden
+      label: Hide from the site
+      description: Turn on to hide this row for now without deleting it. Turn off to show it again.
+      type: boolean
+      default: false
+    - name: label_en
+      label: Day (English)
+      description: At most 9 characters, like "Every day" or "Dec 24"
+      type: string
+      required: true
+      options:
+        maxlength: 9
+    - name: label_is
+      label: Day (Icelandic)
+      description: At most 9 characters, like "Alla daga" or "24. des"
+      type: string
+      required: true
+      options:
+        maxlength: 9
+    - name: open_1
+      label: Opens
+      type: string
+      required: true
+      options:
+        maxlength: 5
+      description: For example 11:30
+    - name: close_1
+      label: Closes
+      type: string
+      required: true
+      options:
+        maxlength: 5
+      description: For example 17:00
+    - name: open_2
+      label: Opens again (optional)
+      type: string
+      required: false
+      options:
+        maxlength: 5
+      description: Leave both empty if there is no evening opening
+    - name: close_2
+      label: Closes again (optional)
+      type: string
+      required: false
+      options:
+        maxlength: 5

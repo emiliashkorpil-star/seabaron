@@ -1,0 +1,210 @@
+{
+  "dishes": [
+    {
+      "hidden": false,
+      "name_en": "Lobster soup",
+      "name_is": "Humarsúpa",
+      "description_en": "Homemade lobster soup with tender langoustine and a rich seafood broth",
+      "description_is": "Heimalöguð humarsúpa með nýsoðnum humri í bragðmiklu sjávarréttasoði",
+      "price": 2890,
+      "category": "seafood",
+      "photo": "/media/dishes/lobster-soup.webp"
+    },
+    {
+      "hidden": false,
+      "name_en": "Salmon skewer",
+      "name_is": "Lax",
+      "description_en": "A succulent, flavourful fish with a tender texture, particularly delicious when grilled",
+      "description_is": "Safaríkur og bragðmikill fiskur með mjúka áferð sem nýtur sín einstaklega vel grillaður",
+      "price": 2690,
+      "category": "seafood",
+      "photo": "/media/dishes/salmon-skewer.webp"
+    },
+    {
+      "hidden": false,
+      "name_en": "Redfish skewer",
+      "name_is": "Karfi",
+      "description_en": "Icelandic redfish with delicate, flaky flesh and a subtly sweet taste",
+      "description_is": "Íslenskur karfi sem kemur á óvart. Mjúkur fiskur með mildu bragði og léttum sætukeim",
+      "price": 2790,
+      "category": "seafood",
+      "photo": "/media/dishes/redfish-skewer.webp"
+    },
+    {
+      "hidden": false,
+      "name_en": "Blue ling skewer",
+      "name_is": "Blálanga",
+      "description_en": "Mild white fish with firm flesh and a delicate flavour",
+      "description_is": "Ljúffengur, mildur hvítur fiskur með léttri áferð og fínlegu bragði",
+      "price": 2790,
+      "category": "seafood",
+      "photo": "/media/dishes/blue-link-skewer.webp"
+    },
+    {
+      "hidden": false,
+      "name_en": "Tusk skewer",
+      "name_is": "Keila",
+      "description_en": "White fish with a firm texture and a slightly sweet taste",
+      "description_is": "Gómsætur og saðsamur hvítur fiskur með þéttri áferð og örlítið sætu bragði",
+      "price": 2790,
+      "category": "seafood",
+      "photo": "/media/dishes/tusk-skewer.webp"
+    },
+    {
+      "hidden": false,
+      "name_en": "Grilled tiger shrimps",
+      "name_is": "Rækjur",
+      "description_en": "Juicy tiger shrimps, lightly charred over the grill",
+      "description_is": "Safaríkar tígrisrækjur með mildu, sætu bragði og léttum grillkeim",
+      "price": 1990,
+      "category": "seafood",
+      "photo": "/media/dishes/grilled-tiger-shrimps.webp"
+    },
+    {
+      "hidden": false,
+      "name_en": "Potato skewer",
+      "name_is": "Kartöflur",
+      "description_en": "Grilled potatoes with a golden exterior and soft centre",
+      "description_is": "Grillaðar kartöflur, gylltar að utan og mjúkar að innan, með Sægreifakryddinu",
+      "price": 550,
+      "category": "vegetarian",
+      "photo": "/media/dishes/potato-skewer.webp"
+    },
+    {
+      "hidden": false,
+      "name_en": "Vegetable skewer",
+      "name_is": "Grænmetis­spjót",
+      "description_en": "Seasonal vegetables, grilled to bring out their natural sweetness",
+      "description_is": "Grillaður kúrbítur, sveppir, rauðlaukur og kirsuberjatómatar með Sægreifakryddinu",
+      "price": 1090,
+      "category": "vegetarian",
+      "photo": "/media/dishes/vegetable-skewer.webp"
+    },
+    {
+      "hidden": false,
+      "name_en": "Shark & brennivín",
+      "name_is": "Hákarl og Brennivín",
+      "description_en": "Traditional fermented Icelandic shark paired with shot of traditional spirit",
+      "description_is": "Kæstur hákarl og brennivínsstaup, eins og lög gera ráð fyrir",
+      "price": 1500,
+      "category": "specials",
+      "photo": "/media/dishes/shark-brennivin.webp"
+    },
+    {
+      "hidden": false,
+      "name_en": "Winter lunch offer",
+      "name_is": "Hádegis­tilboð vetrarins",
+      "description_en": "From November to May, enjoy our soup and fish of the day, served from 11:30 AM to 2 PM",
+      "description_is": "Frá nóvember til maí bjóðum við súpu og fisk dagsins í hádeginu, frá kl. 11:30 til 14:00",
+      "price": 4700,
+      "category": "specials",
+      "photo": "/media/dishes/winter-lunch-offer.webp"
+    }
+  ],
+  "drinks": {
+    "items": [
+      {
+        "hidden": false,
+        "name_en": "Soda",
+        "name_is": "Gos",
+        "price": 470
+      },
+      {
+        "hidden": false,
+        "name_en": "Apple juice",
+        "name_is": "Eplasafi",
+        "price": 350
+      },
+      {
+        "hidden": false,
+        "name_en": "Coffee with refill",
+        "name_is": "Kaffi með ábót",
+        "price": 450
+      },
+      {
+        "hidden": false,
+        "name_en": "Non-alcoholic beer",
+        "name_is": "Áfengislaus bjór",
+        "price": 890
+      }
+    ],
+    "beer": [
+      {
+        "hidden": false,
+        "name_en": "Gull / Boli",
+        "name_is": "Gull / Boli",
+        "price": 1400
+      },
+      {
+        "hidden": false,
+        "name_en": "Ipa",
+        "name_is": "Ipa",
+        "price": 1500
+      },
+      {
+        "hidden": true,
+        "name_en": "Snorri / Ulfur",
+        "name_is": "Snorri / Úlfur",
+        "price": 700
+      }
+    ],
+    "wine": [
+      {
+        "hidden": false,
+        "name_en": "Red / White",
+        "name_is": "Rautt / Hvítt",
+        "price_glass": 1500,
+        "price_bottle": 4900,
+        "price_bottle_2": 4700
+      }
+    ],
+    "more_items": [
+      {
+        "hidden": false,
+        "name_en": "Cider",
+        "name_is": "Cider",
+        "price": 1400
+      },
+      {
+        "hidden": false,
+        "name_en": "Brennivín",
+        "name_is": "Brennivínsstaup",
+        "price": 1200
+      }
+    ]
+  },
+  "extras": {
+    "sauces": [
+      {
+        "hidden": false,
+        "name_en": "Garlic",
+        "name_is": "Hvítlaukssósa",
+        "price": 250
+      },
+      {
+        "hidden": false,
+        "name_en": "Sweet chilli",
+        "name_is": "Sweet chili",
+        "price": 250
+      },
+      {
+        "hidden": false,
+        "name_en": "Chilli mayo",
+        "name_is": "Chilimæjó",
+        "price": 250
+      },
+      {
+        "hidden": false,
+        "name_en": "Béarnaise",
+        "name_is": "Bernaisesósa",
+        "price": 250
+      }
+    ],
+    "bread": {
+      "hidden": false,
+      "name_en": "8 pieces",
+      "name_is": "8 stk.",
+      "price": 300
+    }
+  }
+}
