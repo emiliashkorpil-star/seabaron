@@ -33,6 +33,9 @@ import page_text
 # the policy texts all follow. (template/ holds the address TEMPLATE_HOST.)
 SITE_HOST = 'seabaron.emiliashkorpil.workers.dev'
 TEMPLATE_HOST = 'seabaron.is'
+# Links need the technical form of a name with Icelandic letters (sægreifinn.is
+# is xn--sgreifinn-g3a.is); the policy texts show the name as people write it.
+LINK_HOST = SITE_HOST.encode('idna').decode()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE = os.path.join(ROOT, 'template')
@@ -688,7 +691,7 @@ def render():
         with open(path, encoding='utf-8') as f:
             source = f.read()
         with open(path, 'w', encoding='utf-8') as f:
-            f.write(source.replace(TEMPLATE_HOST, SITE_HOST))
+            f.write(source.replace(f'//{TEMPLATE_HOST}', f'//{LINK_HOST}').replace(TEMPLATE_HOST, SITE_HOST))
     write_security_policy()
     print(f'dist/ built: {len(content["dishes"])} dishes, {len(photo_cache)} new photos')
 
