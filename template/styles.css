@@ -8838,8 +8838,8 @@ html[lang="is"] .desktop #menu { padding-top: calc((364.59 - 42) * var(--u)); }
   html[lang="is"] .mobile .f479 { top: calc(152 * var(--u)); }
   html[lang="is"] .mobile .f480 { margin-top: calc(-38.5 * var(--u)); }
 }
-/* Dish cards, Icelandic: descriptions wrap into lines of even length. */
-html[lang="is"] #menu :is(.f122, .f484) p { text-wrap: balance; }
+/* Dish cards: descriptions wrap into lines of even length (both languages). */
+#menu :is(.f122, .f484) p { text-wrap: balance; }
 /* Visit us, desktop (Icelandic and English): the photo stack a little further right. */
 .desktop #visit .f306 { margin-left: calc(32 * var(--u)); }
 /* Landing on a section after a reload: the header must not slide in. */
